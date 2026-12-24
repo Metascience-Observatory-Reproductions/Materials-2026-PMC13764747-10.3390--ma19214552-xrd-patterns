@@ -71,7 +71,7 @@ for a, b in ((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)):
     diffs.append(((ya - yb)[ni].std(ddof=1), (ya - yb)[top].std(ddof=1), (ya - yb)[bg].std(ddof=1)))
 diffs = np.array(diffs)
 peak_top = np.mean([D[f]["txt_intensity"][top].mean() for f in FILES])
-obs("The Ni peaks are the same in all four files. Over the three Ni peak windows (43.8–45.2, "
+obs("The Ni peaks are the same in all four files apart from the noise. Over the three Ni peak windows (43.8–45.2, "
     "51.2–52.5, 75.7–77.1 deg) the row-by-row difference between two files has SD "
     f"{diffs[:, 0].min():.0f}–{diffs[:, 0].max():.0f} counts for the six pairs; at the Ni (111) top "
     f"(44.40–44.62 deg, about {peak_top:,.0f} counts) {diffs[:, 1].min():.0f}–{diffs[:, 1].max():.0f}; "
