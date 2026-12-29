@@ -289,6 +289,7 @@ cover the rest of the reproduction.
 | `compare.csv` | published, generated and difference for the three intensity columns of every row |
 | `checks.py` | generator-free observations 1–9 |
 | `make_overlays.py` | reads Figure 16 from the article PDF, writes `figure_comparison.csv` and `overlays/figure_16_overlay.png` |
+| `fetch_sources.py` | downloads the published PDF that the figure scripts read into `sources/` (public PMC Open Access copy, SHA-256 checked); the scripts call it themselves |
 | `figure_comparison.csv` | peak positions and height ratios, figure vs files |
 | `overlays/figure_16_overlay.png` | Figure 16 as published, next to the four files replotted |
 | `readme_table.py` | prints the two tables in this README from `compare.csv` and `figure_comparison.csv` |
@@ -301,7 +302,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
-python make_overlays.py    # needs the article PDF in sources/
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 cd rngdetect_replay_kit && python replay.py
 ```
 
